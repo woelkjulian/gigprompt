@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompter Status</title>
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  body { padding-bottom: 24px; }
+  .checks li { align-items: flex-start; padding: 10px 12px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; margin-top: 4px; }
+  .dot.ok { background: var(--live); }
+  .dot.warn { background: var(--accent); }
+  .dot.bad { background: var(--danger); }
+  .checks .name { font-weight: 600; }
+  .checks .detail { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .stack { display: grid; gap: 8px; }
+  .stack .btn, .stack button { width: 100%; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="btn ghost icon" aria-label="Back">←</a>
+  <h1>Status</h1>
+  <span id="updated" class="muted small"></span>
+</header>
+<main>
+  <ul id="checks" class="list checks"></ul>
+
+  <h2>Troubleshooting</h2>
+  <div class="stack">
+    <a class="btn primary" href="/api/diagnostics" download>Download diagnostics</a>
+    <p class="small muted" style="margin:0">Logs and system state, no songs. Send this file to whoever looks into a problem.</p>
+  </div>
+
+  <h2>Backup</h2>
+  <div class="stack">
+    <a class="btn" href="/api/backup" download>Download backup</a>
+    <button id="restore-btn">Restore backup…</button>
+    <input id="restore-file" type="file" accept=".zip,application/zip" hidden>
+    <div id="restore-progress" class="progress" hidden><div></div></div>
+    <p class="small muted" style="margin:0">A backup holds all songs, PDFs, sets, singers and settings. Restoring replaces everything; the current state is saved first.</p>
+  </div>
+
+  <h2>Details</h2>
+  <div class="card"><dl id="details"></dl></div>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/status.js"></script>
+</body>
+</html>

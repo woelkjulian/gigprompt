@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Prompter Display</title>
+<link rel="stylesheet" href="/static/display.css">
+</head>
+<body>
+<div id="stage">
+  <header id="header">
+    <span id="h-set"></span>
+    <span id="h-title"></span>
+    <span id="h-page"></span>
+  </header>
+  <main id="viewport">
+    <div id="flow"></div>
+    <div id="empty" hidden>No song selected</div>
+  </main>
+  <footer id="footer"><span id="f-next"></span><span id="f-status"></span></footer>
+</div>
+
+<div id="toolbar" hidden>
+  <button data-act="font-" aria-label="Smaller text">A−</button>
+  <button data-act="font+" aria-label="Larger text">A+</button>
+  <button data-act="mode" id="mode-btn">Following</button>
+  <select id="me" aria-label="Highlight singer"><option value="">All singers</option></select>
+  <a href="/" class="tb-link">Control</a>
+</div>
+
+<button id="remote-toggle" hidden aria-label="Show stage controls" aria-pressed="false">⏯</button>
+<div id="remote" hidden>
+  <button data-action="song_start" class="small" aria-label="Song start">⏮</button>
+  <button data-action="prev" aria-label="Previous page">◀</button>
+  <button data-action="next" class="go" aria-label="Next page">▶</button>
+  <button data-action="next_song" class="small" aria-label="Next song">⏭</button>
+</div>
+
+<script src="/static/display.js"></script>
+</body>
+</html>

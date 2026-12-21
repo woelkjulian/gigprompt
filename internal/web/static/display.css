@@ -1,0 +1,215 @@
+:root {
+  --bg: #000;
+  --fg: #f5f5f0;
+  --muted: #8a8a85;
+  --accent: #ffd34d;
+  --base: 6vh; /* about 13 lines on screen at scale 1 */
+  color-scheme: dark;
+}
+
+/* Light theme for daylight gigs, switched from the phone. */
+body.light {
+  --bg: #fff;
+  --fg: #111;
+  --muted: #666;
+  --accent: #a15c00;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+/* Elements styled with display: flex/grid would otherwise ignore hidden. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: none;
+}
+
+body.tablet { cursor: auto; }
+
+#stage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#header, #footer {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.6vh 2vw;
+  color: var(--muted);
+  font-size: 2.6vh;
+  white-space: nowrap;
+}
+
+#h-title {
+  color: var(--accent);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  text-align: center;
+}
+
+#h-set, #h-page { min-width: 18vw; }
+#h-page { text-align: right; }
+
+#footer { justify-content: space-between; }
+#f-status.offline { color: #ff6b6b; }
+
+#viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  margin: 0 3vw;
+}
+
+#flow {
+  height: 100%;
+  font-size: calc(var(--base) * var(--scale, 1));
+  line-height: 1.25;
+  column-gap: 0;
+  column-fill: auto;
+  will-change: transform;
+}
+
+.stanza {
+  break-inside: avoid;
+  padding-bottom: 0.7em;
+}
+
+.line {
+  break-inside: avoid;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 0.5em;
+}
+
+.line.duet {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.line.dim { opacity: 0.35; }
+
+#flow.pdf {
+  column-width: auto;
+  columns: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+}
+
+#flow.pdf img {
+  display: block;
+  background: #fff;
+  margin-bottom: 1vh;
+}
+
+#empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 4vh;
+}
+
+#toolbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5vh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(40, 40, 40, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+  font-size: 18px;
+  max-width: calc(100vw - 32px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+#toolbar button, #toolbar select, #toolbar .tb-link {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #555;
+  color: #fff;
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+#toolbar #mode-btn.free { background: #b8860b; }
+
+/* Backup controls for the stage screen, for when the footswitch fails. */
+#remote-toggle {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right));
+  top: calc(12px + env(safe-area-inset-top));
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(80, 80, 80, 0.55);
+  color: #fff;
+  font-size: 24px;
+}
+
+/* Keep the page counter clear of the toggle button. */
+body.tablet #header { padding-right: calc(76px + env(safe-area-inset-right)); }
+
+#remote-toggle[aria-pressed="true"] { background: var(--accent); color: #000; }
+
+body.remote-on #stage { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+#remote {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 2fr 3fr 1fr;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(20, 20, 20, 0.92);
+}
+
+#remote button {
+  min-height: 80px;
+  border: 0;
+  border-radius: 14px;
+  background: #444;
+  color: #fff;
+  font-size: 30px;
+}
+
+#remote button.go { background: var(--accent); color: #000; }
+#remote button.small { font-size: 22px; }
+#remote button:active { filter: brightness(1.3); }
