@@ -1,0 +1,6 @@
+.go/
+/bin/
+/data/
+*.db
+*.db-*
+.idea
