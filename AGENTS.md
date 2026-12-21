@@ -1,9 +1,9 @@
-# AGENTS.md — stage prompter
+# AGENTS.md — GigPrompt
 
 Rules for coding agents in this repository. Private project; no team suite applies.
 
 ## Repository profile
-- **Language:** Go 1.27 (module `teleprompter`), frontend plain JS/CSS without build step
+- **Language:** Go 1.27 (module `gigprompt`), frontend plain JS/CSS without build step
 - **Base branch:** main · linear history · no ticket prefix
 - **Setup:** `. ./.envrc` before plain `go` commands (keeps Go caches in `.go/`; `make` sets this itself)
 - **Test:** `make test` (vet + all tests) · single test: `go test ./internal/web -run TestName`
@@ -22,7 +22,7 @@ Rules for coding agents in this repository. Private project; no team suite appli
 - **Simple, readable code over clever or complex code.** Prefer the obvious solution a reader understands at first glance, even if it is a few lines longer: plain loops over abstractions, concrete types over generics, explicit code over indirection. Add an abstraction only when it removes real duplication or complexity.
 - **Standard library first:** `net/http` mux, `database/sql`, `log/slog`, `embed`. A new dependency needs a reason a few lines of code can't cover. No web frameworks, ORMs, DI containers or mocking libraries.
 - **Package by domain, not by layer.** One package per concept (`navigator`, `lyrics`, `store`, `footswitch`); no `util`, `common`, `models`, `services`.
-- **Wiring lives in `cmd/prompter/main.go`.** Constructors take their dependencies as arguments; no globals for state.
+- **Wiring lives in `cmd/gigprompt/main.go`.** Constructors take their dependencies as arguments; no globals for state.
 - **Interfaces are small and defined by the consumer**, added only when a second implementation or a test fake really needs one (example: `lyrics.PDF`). Accept interfaces, return concrete types.
 - **No pass-through methods.** When logic moves, callers use the new home directly.
 - **No reflection** in domain code; explicit fields and functions.

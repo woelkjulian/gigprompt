@@ -16,10 +16,10 @@ import (
 	"testing"
 	"time"
 
-	"teleprompter/internal/lyrics"
-	"teleprompter/internal/navigator"
-	"teleprompter/internal/store"
-	"teleprompter/internal/testpdf"
+	"gigprompt/internal/lyrics"
+	"gigprompt/internal/navigator"
+	"gigprompt/internal/store"
+	"gigprompt/internal/testpdf"
 )
 
 type env struct {

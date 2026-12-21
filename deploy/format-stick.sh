@@ -1,5 +1,5 @@
 #!/bin/bash
-# Formats a USB stick as the prompter data stick (ext4, label PROMPTER).
+# Formats a USB stick as the GigPrompt data stick (ext4, label GIGPROMPT).
 # ERASES THE STICK. Run on the Pi: sudo bash format-stick.sh /dev/sda
 set -euo pipefail
 
@@ -19,8 +19,8 @@ read -r -p "Erase everything on $DEV? Type YES: " answer
 [[ "$answer" == "YES" ]] || exit 1
 
 umount "$DEV"* 2>/dev/null || true
-parted -s "$DEV" mklabel gpt mkpart prompter ext4 1MiB 100%
+parted -s "$DEV" mklabel gpt mkpart gigprompt ext4 1MiB 100%
 sleep 1
 PART="$(lsblk -nlpo NAME "$DEV" | sed -n 2p)"
-mkfs.ext4 -F -L PROMPTER "$PART"
+mkfs.ext4 -F -L GIGPROMPT "$PART"
 echo "Done. Plug it into the Pi and reboot (or: sudo mount /data)."

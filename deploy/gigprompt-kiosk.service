@@ -1,7 +1,7 @@
 [Unit]
-Description=Prompter stage screen (Chromium kiosk in cage)
-After=prompter.service systemd-user-sessions.service
-Wants=prompter.service
+Description=GigPrompt stage screen (Chromium kiosk in cage)
+After=gigprompt.service systemd-user-sessions.service
+Wants=gigprompt.service
 Conflicts=getty@tty1.service
 
 [Service]

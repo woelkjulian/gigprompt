@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"teleprompter/internal/diag"
-	"teleprompter/internal/footswitch"
+	"gigprompt/internal/diag"
+	"gigprompt/internal/footswitch"
 )
 
 const maxRestoreBytes = 4 << 30
@@ -101,9 +101,9 @@ func (s *Server) status(ctx context.Context) statusView {
 		case err == nil && sep:
 			add("Data stick", "ok", "songs are stored on the USB stick")
 		case diag.RootIsOverlay():
-			add("Data stick", "bad", "no PROMPTER stick — changes will be lost at power-off")
+			add("Data stick", "bad", "no GIGPROMPT stick — changes will be lost at power-off")
 		default:
-			add("Data stick", "warn", "songs are stored on the SD card — plug in the PROMPTER stick")
+			add("Data stick", "warn", "songs are stored on the SD card — plug in the GIGPROMPT stick")
 		}
 	}
 
@@ -151,7 +151,7 @@ func (s *Server) getStatus(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) downloadName(kind string) string {
 	host, _ := os.Hostname()
-	return fmt.Sprintf("prompter-%s-%s-%s.zip", kind, host, time.Now().Format("20060102-150405"))
+	return fmt.Sprintf("gigprompt-%s-%s-%s.zip", kind, host, time.Now().Format("20060102-150405"))
 }
 
 // diagnostics returns logs and system state, but no song data, so it is
@@ -190,12 +190,12 @@ func (s *Server) writeBackup(ctx context.Context, w io.Writer) error {
 		return err
 	}
 	defer os.RemoveAll(tmp)
-	db := filepath.Join(tmp, "prompter.db")
+	db := filepath.Join(tmp, "gigprompt.db")
 	if err := s.store.Snapshot(ctx, db); err != nil {
 		return err
 	}
 	zw := zip.NewWriter(w)
-	if err := diag.AddFile(zw, "prompter.db", db); err != nil {
+	if err := diag.AddFile(zw, "gigprompt.db", db); err != nil {
 		return err
 	}
 	if err := diag.AddFile(zw, "config.toml", filepath.Join(s.dataDir, "config.toml")); err != nil && !os.IsNotExist(err) {
@@ -207,7 +207,7 @@ func (s *Server) writeBackup(ctx context.Context, w io.Writer) error {
 	return zw.Close()
 }
 
-var backupEntry = regexp.MustCompile(`^(prompter\.db|config\.toml|songs/[0-9a-f]+/(original\.pdf|page-[0-9]+\.png))$`)
+var backupEntry = regexp.MustCompile(`^(gigprompt\.db|config\.toml|songs/[0-9a-f]+/(original\.pdf|page-[0-9]+\.png))$`)
 
 var restoreMu sync.Mutex
 
@@ -243,8 +243,8 @@ func (s *Server) restore(w http.ResponseWriter, r *http.Request) {
 		s.writeErr(w, r, badRequest("invalid backup: "+err.Error()))
 		return
 	}
-	if _, err := os.Stat(filepath.Join(unpacked, "prompter.db")); err != nil {
-		s.writeErr(w, r, badRequest("invalid backup: prompter.db is missing"))
+	if _, err := os.Stat(filepath.Join(unpacked, "gigprompt.db")); err != nil {
+		s.writeErr(w, r, badRequest("invalid backup: gigprompt.db is missing"))
 		return
 	}
 
@@ -253,7 +253,7 @@ func (s *Server) restore(w http.ResponseWriter, r *http.Request) {
 		s.writeErr(w, r, fmt.Errorf("safety backup failed, nothing was changed: %w", err))
 		return
 	}
-	if err := s.store.RestoreFrom(r.Context(), filepath.Join(unpacked, "prompter.db")); err != nil {
+	if err := s.store.RestoreFrom(r.Context(), filepath.Join(unpacked, "gigprompt.db")); err != nil {
 		s.writeErr(w, r, badRequest("restore failed, nothing was changed: "+err.Error()))
 		return
 	}

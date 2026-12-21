@@ -1,4 +1,4 @@
-# Stage prompter
+# GigPrompt
 
 Lyrics teleprompter for a Raspberry Pi hidden in a stage monitor box. Singers join the Pi's Wi-Fi, upload lyric PDFs from their phones, arrange them into sets and reorder them on the fly. A USB footswitch turns pages. Tablets can mirror the stage screen.
 
@@ -26,17 +26,17 @@ PDFs are converted to text on upload; edit the text in the Songs tab. A line con
 ## Setting up a Pi
 
 1. Flash **Raspberry Pi OS Lite (64-bit)** with Raspberry Pi Imager. In its settings, set a user and enable SSH.
-2. `make bundle`, then edit `bin/prompter-setup/setup.conf` (Wi-Fi name and password).
-3. Copy `bin/prompter-setup` to the card's boot partition (it shows up on the Mac as `bootfs`).
-4. Boot the Pi with screen, network cable or temporary Wi-Fi, and the PROMPTER stick (format it with `deploy/format-stick.sh` first). Then:
-   `sudo bash /boot/firmware/prompter-setup/install.sh && sudo reboot`
+2. `make bundle`, then edit `bin/gigprompt-setup/setup.conf` (Wi-Fi name and password).
+3. Copy `bin/gigprompt-setup` to the card's boot partition (it shows up on the Mac as `bootfs`).
+4. Boot the Pi with screen, network cable or temporary Wi-Fi, and the GIGPROMPT stick (format it with `deploy/format-stick.sh` first). Then:
+   `sudo bash /boot/firmware/gigprompt-setup/install.sh && sudo reboot`
 
-**Spare cards:** clone the finished card on the Mac (`diskutil list`, then `sudo dd if=/dev/rdiskN of=prompter.img bs=4m`) and flash the image with Imager → "Use custom". Cards hold no song data, so all copies are identical.
+**Spare cards:** clone the finished card on the Mac (`diskutil list`, then `sudo dd if=/dev/rdiskN of=gigprompt.img bs=4m`) and flash the image with Imager → "Use custom". Cards hold no song data, so all copies are identical.
 
 ## Layout
 
 ```
-cmd/prompter        main: config, logging, wiring
+cmd/gigprompt       main: config, logging, wiring
 internal/store      SQLite (pure Go), migrations, snapshot/restore
 internal/lyrics     marker parser, PDF import via poppler
 internal/navigator  next/prev over program → sets → items → pages

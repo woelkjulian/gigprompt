@@ -1,4 +1,4 @@
-// Command samplepdfs writes made-up lyric PDFs for trying out the prompter:
+// Command samplepdfs writes made-up lyric PDFs for trying out GigPrompt:
 // enough songs for four sets, short and multi-page ones, singer markers,
 // a scan without text and an exporter-style metadata title.
 //
@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"teleprompter/internal/testpdf"
+	"gigprompt/internal/testpdf"
 )
 
 // linesPerPage fits testpdf's 14pt Helvetica on A4.

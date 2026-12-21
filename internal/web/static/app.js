@@ -131,7 +131,7 @@
 
   function render() {
     const live = state.programs.find((p) => p.id === state.activeId);
-    $("#title").textContent = live ? live.name : "Prompter";
+    $("#title").textContent = live ? live.name : "GigPrompt";
     renderShow();
     if (state.dragging) state.stale = true;
     else renderProgram();

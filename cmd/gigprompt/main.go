@@ -14,12 +14,12 @@ import (
 	"syscall"
 	"time"
 
-	"teleprompter/internal/config"
-	"teleprompter/internal/footswitch"
-	"teleprompter/internal/lyrics"
-	"teleprompter/internal/navigator"
-	"teleprompter/internal/store"
-	"teleprompter/internal/web"
+	"gigprompt/internal/config"
+	"gigprompt/internal/footswitch"
+	"gigprompt/internal/lyrics"
+	"gigprompt/internal/navigator"
+	"gigprompt/internal/store"
+	"gigprompt/internal/web"
 
 	"gopkg.in/natefinch/lumberjack.v2"
 )
@@ -39,7 +39,7 @@ func main() {
 	}
 	// The log file lives on the data stick, so it survives an SD card swap
 	// and ends up in the diagnostics download; stdout goes to journald.
-	logFile := &lumberjack.Logger{Filename: filepath.Join(logDir, "prompter.log"), MaxSize: 5, MaxBackups: 4}
+	logFile := &lumberjack.Logger{Filename: filepath.Join(logDir, "gigprompt.log"), MaxSize: 5, MaxBackups: 4}
 	defer logFile.Close()
 	log := slog.New(slog.NewTextHandler(io.MultiWriter(os.Stdout, logFile), nil))
 
@@ -53,7 +53,7 @@ func run(addr, dataDir, logDir string, log *slog.Logger) error {
 	if err := os.MkdirAll(filepath.Join(dataDir, "songs"), 0o755); err != nil {
 		return err
 	}
-	st, err := store.Open(filepath.Join(dataDir, "prompter.db"))
+	st, err := store.Open(filepath.Join(dataDir, "gigprompt.db"))
 	if err != nil {
 		return err
 	}

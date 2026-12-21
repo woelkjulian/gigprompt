@@ -10,7 +10,7 @@ import (
 
 	"github.com/BurntSushi/toml"
 
-	"teleprompter/internal/footswitch"
+	"gigprompt/internal/footswitch"
 )
 
 type Config struct {
@@ -18,7 +18,7 @@ type Config struct {
 }
 
 // Default is written on first start so the file can be edited by hand.
-const Default = `# Prompter settings. Restart the prompter service after editing.
+const Default = `# GigPrompt settings. Restart the gigprompt service after editing.
 
 [footswitch]
 # Only use input devices whose name contains this text ("" = any device that

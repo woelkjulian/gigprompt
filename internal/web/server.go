@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"teleprompter/internal/lyrics"
-	"teleprompter/internal/store"
+	"gigprompt/internal/lyrics"
+	"gigprompt/internal/store"
 )
 
 //go:embed static

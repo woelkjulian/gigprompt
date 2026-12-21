@@ -1,11 +1,11 @@
-# Prompter — quick repair sheet
+# GigPrompt — quick repair sheet
 
 Keep a printout of this sheet in the monitor box.
 
-**Wi-Fi:** `Prompter` · password: ____________________
-**Open:** http://prompter.local or **http://10.42.0.1**
+**Wi-Fi:** `GigPrompt` · password: ____________________
+**Open:** http://gigprompt.local or **http://10.42.0.1**
 
-The box holds three parts: the **Pi**, its **SD card** (the system) and the **USB stick labelled PROMPTER** (all songs and settings). Any one of them can be swapped on its own.
+The box holds three parts: the **Pi**, its **SD card** (the system) and the **USB stick labelled GIGPROMPT** (all songs and settings). Any one of them can be swapped on its own.
 
 ## During a show
 
@@ -38,7 +38,7 @@ On the same page, red/yellow dots point at the problem. "Power" means the power 
 
 ## The stick is broken or lost
 
-1. Format a new stick on the Pi: `sudo bash /boot/firmware/prompter-setup/format-stick.sh /dev/sda`
+1. Format a new stick on the Pi: `sudo bash /boot/firmware/gigprompt-setup/format-stick.sh /dev/sda`
 2. Plug it in and reboot.
 3. Open **Status → Restore backup…** and choose the latest backup zip.
 
@@ -50,8 +50,8 @@ The system is read-only, so changes only stick after switching that off:
 
 ```
 sudo raspi-config nonint do_overlayfs 1 && sudo reboot
-# copy the new prompter-setup folder to /boot/firmware/, then:
-sudo bash /boot/firmware/prompter-setup/install.sh && sudo reboot
+# copy the new gigprompt-setup folder to /boot/firmware/, then:
+sudo bash /boot/firmware/gigprompt-setup/install.sh && sudo reboot
 ```
 
 `install.sh` switches read-only mode back on by itself. Afterwards, update the spare cards too: the status page shows each card's version.

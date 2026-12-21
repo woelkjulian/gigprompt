@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"teleprompter/internal/store"
-	"teleprompter/internal/testpdf"
+	"gigprompt/internal/store"
+	"gigprompt/internal/testpdf"
 )
 
 func (e *env) uploadPDF(name string, pages ...[]string) store.Song {
@@ -96,7 +96,7 @@ func TestBackupRestoreRoundTrip(t *testing.T) {
 			originals++
 		}
 	}
-	if !names["prompter.db"] || pages != 1 || originals != 1 {
+	if !names["gigprompt.db"] || pages != 1 || originals != 1 {
 		t.Fatalf("backup content: %v", names)
 	}
 
@@ -151,9 +151,9 @@ func TestRestoreRejectsBadBackups(t *testing.T) {
 	for name, data := range map[string][]byte{
 		"not a zip":     []byte("hello"),
 		"no database":   zipWith(map[string]string{"config.toml": ""}),
-		"zip slip":      zipWith(map[string]string{"prompter.db": "x", "../../evil": "x"}),
-		"foreign file":  zipWith(map[string]string{"prompter.db": "x", "songs/abc/run.sh": "x"}),
-		"broken sqlite": zipWith(map[string]string{"prompter.db": strings.Repeat("not sqlite ", 50)}),
+		"zip slip":      zipWith(map[string]string{"gigprompt.db": "x", "../../evil": "x"}),
+		"foreign file":  zipWith(map[string]string{"gigprompt.db": "x", "songs/abc/run.sh": "x"}),
+		"broken sqlite": zipWith(map[string]string{"gigprompt.db": strings.Repeat("not sqlite ", 50)}),
 	} {
 		resp, body := e.restore(data)
 		if resp.StatusCode != 400 {

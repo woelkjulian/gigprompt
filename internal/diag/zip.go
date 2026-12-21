@@ -23,8 +23,8 @@ type Command struct {
 // network logs of this and the previous boot, kernel messages (USB
 // disconnects, under-voltage), and the network state.
 var Commands = []Command{
-	{"journal-prompter.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "5000", "-u", "prompter"}},
-	{"journal-kiosk.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "2000", "-u", "prompter-kiosk"}},
+	{"journal-gigprompt.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "5000", "-u", "gigprompt"}},
+	{"journal-kiosk.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "2000", "-u", "gigprompt-kiosk"}},
 	{"journal-network.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "2000", "-u", "NetworkManager"}},
 	{"journal-previous-boot.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-n", "3000", "-b", "-1"}},
 	{"kernel.txt", []string{"journalctl", "--no-pager", "-o", "short-iso", "-k", "-b", "0", "-n", "2000"}},

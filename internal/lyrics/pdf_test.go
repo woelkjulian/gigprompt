@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"teleprompter/internal/testpdf"
+	"gigprompt/internal/testpdf"
 )
 
 func writePDF(t *testing.T, data []byte) string {

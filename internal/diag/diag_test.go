@@ -93,7 +93,7 @@ func TestDiagnosticsNotesMissingFiles(t *testing.T) {
 	for _, f := range r.File {
 		names[f.Name] = true
 	}
-	for _, want := range []string{"logs/app.log", "status.json", "missing.txt", "system/journal-prompter.txt"} {
+	for _, want := range []string{"logs/app.log", "status.json", "missing.txt", "system/journal-gigprompt.txt"} {
 		if !names[want] {
 			t.Errorf("missing %s in %v", want, names)
 		}

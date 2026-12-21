@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"slices"
 
-	"teleprompter/internal/lyrics"
-	"teleprompter/internal/navigator"
-	"teleprompter/internal/store"
+	"gigprompt/internal/lyrics"
+	"gigprompt/internal/navigator"
+	"gigprompt/internal/store"
 )
 
 const (

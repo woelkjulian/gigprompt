@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"teleprompter/internal/footswitch"
+	"gigprompt/internal/footswitch"
 )
 
 func TestDefaultIsWrittenAndMatchesBuiltinDefaults(t *testing.T) {
