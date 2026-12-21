@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" alt="GigPrompt" width="520"></p>
+
 # GigPrompt
 
 Lyrics teleprompter for a Raspberry Pi hidden in a stage monitor box. Singers join the Pi's Wi-Fi, upload lyric PDFs from their phones, arrange them into sets and reorder them on the fly. A USB footswitch turns pages. Tablets can mirror the stage screen.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640">
+  <!-- Source of social-preview.png (GitHub → Settings → Social preview). Icon drawing copied from internal/web/static/icon.svg. -->
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc23d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc23d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f2f37"/>
+      <stop offset="1" stop-color="#1d1d23"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb000"/>
+      <stop offset="1" stop-color="#ffd76a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="#16161a"/>
+  <g transform="translate(110 115) scale(0.8)">
+
+  <!-- spotlight -->
+  <path d="M226 24 L286 24 L430 330 L82 330 Z" fill="url(#beam)"/>
+  <ellipse cx="256" cy="26" rx="34" ry="10" fill="#ffd76a"/>
+
+  <!-- floor shadow -->
+  <ellipse cx="256" cy="440" rx="200" ry="18" fill="#000" opacity="0.5"/>
+
+  <!-- wedge body -->
+  <path d="M70 420 L442 420 L404 214 L108 214 Z" fill="#0d0d10" stroke="#3a3a42" stroke-width="6" stroke-linejoin="round"/>
+  <!-- tilted face with screen -->
+  <path d="M92 404 L420 404 L388 230 L124 230 Z" fill="url(#face)"/>
+  <path d="M116 386 L396 386 L370 248 L142 248 Z" fill="#050507"/>
+
+  <!-- lyric lines, receding towards the top -->
+  <rect x="166" y="266" width="150" height="12" rx="6" fill="#f1f1ee" opacity="0.35"/>
+  <rect x="158" y="294" width="196" height="14" rx="7" fill="#f1f1ee" opacity="0.55"/>
+  <rect x="146" y="326" width="222" height="20" rx="10" fill="url(#glow)"/>
+  <rect x="140" y="358" width="170" height="14" rx="7" fill="#f1f1ee" opacity="0.55"/>
+
+  <!-- feet -->
+  <rect x="96" y="420" width="44" height="14" rx="4" fill="#3a3a42"/>
+  <rect x="372" y="420" width="44" height="14" rx="4" fill="#3a3a42"/>
+</g>
+  <g font-family="'Arial Black', 'Helvetica Neue', Impact, sans-serif" font-weight="900" font-size="140">
+    <text x="570" y="300" fill="#ffc23d">GIG</text>
+    <text x="570" y="450" fill="#f1f1ee" textLength="620" lengthAdjust="spacingAndGlyphs">PROMPT</text>
+  </g>
+</svg>

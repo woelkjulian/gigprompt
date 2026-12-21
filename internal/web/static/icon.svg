@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">GigPrompt</title>
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc23d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc23d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f2f37"/>
+      <stop offset="1" stop-color="#1d1d23"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb000"/>
+      <stop offset="1" stop-color="#ffd76a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="104" fill="#16161a"/>
+
+  <!-- spotlight -->
+  <path d="M226 24 L286 24 L430 330 L82 330 Z" fill="url(#beam)"/>
+  <ellipse cx="256" cy="26" rx="34" ry="10" fill="#ffd76a"/>
+
+  <!-- floor shadow -->
+  <ellipse cx="256" cy="440" rx="200" ry="18" fill="#000" opacity="0.5"/>
+
+  <!-- wedge body -->
+  <path d="M70 420 L442 420 L404 214 L108 214 Z" fill="#0d0d10" stroke="#3a3a42" stroke-width="6" stroke-linejoin="round"/>
+  <!-- tilted face with screen -->
+  <path d="M92 404 L420 404 L388 230 L124 230 Z" fill="url(#face)"/>
+  <path d="M116 386 L396 386 L370 248 L142 248 Z" fill="#050507"/>
+
+  <!-- lyric lines, receding towards the top -->
+  <rect x="166" y="266" width="150" height="12" rx="6" fill="#f1f1ee" opacity="0.35"/>
+  <rect x="158" y="294" width="196" height="14" rx="7" fill="#f1f1ee" opacity="0.55"/>
+  <rect x="146" y="326" width="222" height="20" rx="10" fill="url(#glow)"/>
+  <rect x="140" y="358" width="170" height="14" rx="7" fill="#f1f1ee" opacity="0.55"/>
+
+  <!-- feet -->
+  <rect x="96" y="420" width="44" height="14" rx="4" fill="#3a3a42"/>
+  <rect x="372" y="420" width="44" height="14" rx="4" fill="#3a3a42"/>
+</svg>

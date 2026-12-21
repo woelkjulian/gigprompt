@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -406,4 +407,26 @@ func TestTheme(t *testing.T) {
 		t.Errorf("after switch %q", v.Theme)
 	}
 	e.call("POST", "/api/display/theme", map[string]any{"theme": "pink"}, 400, nil)
+}
+
+func TestPagesReferenceOnlyServedAssets(t *testing.T) {
+	e := newEnv(t)
+	assetRe := regexp.MustCompile(`(?:href|src)="(/static/[^"]+)"`)
+	for _, page := range []string{"/", "/display", "/status"} {
+		html := string(e.download(page))
+		assets := assetRe.FindAllStringSubmatch(html, -1)
+		if len(assets) < 3 {
+			t.Errorf("%s: expected at least stylesheet, script and icon, found %v", page, assets)
+		}
+		for _, a := range assets {
+			resp, err := http.Get(e.ts.URL + a[1])
+			if err != nil {
+				t.Fatal(err)
+			}
+			resp.Body.Close()
+			if resp.StatusCode != 200 {
+				t.Errorf("%s references %s: status %d", page, a[1], resp.StatusCode)
+			}
+		}
+	}
 }
