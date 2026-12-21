@@ -45,3 +45,9 @@ internal/web        HTTP API, SSE, embedded static UI
 internal/diag       status checks, diagnostics and backup zips
 deploy/             install script, systemd units
 ```
+
+## License
+
+Copyright (C) 2026 Julian Woelk
+
+GigPrompt is free software under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only): you may use, change and share it, but anyone who distributes it, modified or not, must pass on the source under the same license. The vendored `internal/web/static/vendor/Sortable.min.js` keeps its own MIT license.
