@@ -1,0 +1,15 @@
+# With the read-only root, /var/log lives in RAM. Binding the journal to the
+# data stick keeps the logs of the boot before a problem.
+[Unit]
+Description=Journal on the data stick
+RequiresMountsFor=/data
+ConditionPathIsDirectory=/data/journal
+
+[Mount]
+What=/data/journal
+Where=/var/log/journal
+Type=none
+Options=bind
+
+[Install]
+WantedBy=local-fs.target

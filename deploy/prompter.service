@@ -1,0 +1,16 @@
+[Unit]
+Description=Stage prompter
+# Waits for the data stick if present; nofail in fstab lets it start without.
+After=network.target data.mount
+Wants=data.mount
+
+[Service]
+User=prompter
+Group=prompter
+ExecStart=/opt/prompter/prompter -addr :80 -data /data
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
